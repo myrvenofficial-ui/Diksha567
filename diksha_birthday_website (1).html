@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#190d20">
+<title>For Diksha — A Little World of Love</title>
+<style>
+:root{--pink:#ff83b4;--hot:#f04f9c;--cream:#fff4ef;--ink:#25152a;--bg:#190d20;--muted:#e8d4df}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--cream);overflow-x:hidden;transition:background .4s,color .4s}
+body.light{--bg:#fff0f5;--cream:#45253a;--muted:#67475b}
+body.light .glass{background:#ffffffb8;border-color:#e7b8cc}
+body.light .tile,body.light .promise-card{background:#fff9fc;border-color:#f0c8d9}
+body.light footer{color:#805e70}
+.bg-glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 15% 20%,#7a285d55,transparent 35%),radial-gradient(circle at 85% 75%,#a13b6b44,transparent 35%);z-index:-1}
+nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(94%,760px);display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#2b1830b8;backdrop-filter:blur(14px);border:1px solid #ffffff20;border-radius:999px;z-index:10;font:12px Arial,sans-serif}
+body.light nav{background:#fffaf0d9;border-color:#e7b8cc}
+nav a{color:var(--cream);text-decoration:none;padding:7px 9px}
+nav button{padding:8px 12px;font-size:12px}
+main{width:min(920px,92%);margin:auto}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:95px 18px 60px;position:relative}
+.eyebrow,.kicker{letter-spacing:4px;text-transform:uppercase;font:11px Arial,sans-serif;color:#ffb7d1}
+h1{font-size:clamp(3.5rem,13vw,7.5rem);line-height:.95;margin:22px 0;color:var(--cream);font-weight:normal}
+h1 span{color:var(--pink);font-style:italic}
+.hero p{font:15px/1.8 Arial,sans-serif;color:var(--muted);max-width:520px;margin:24px auto}
+button,.button{border:0;border-radius:999px;padding:14px 23px;background:linear-gradient(100deg,#ff8b9f,#ef4d9b);color:white;font-weight:bold;font-size:14px;cursor:pointer;box-shadow:0 10px 35px #ef4d9b33;transition:transform .2s,filter .2s}
+button:hover,.button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+button.secondary{background:#ffffff12;border:1px solid #ffffff35;box-shadow:none;color:var(--cream)}
+.heart{font-size:38px;display:block;margin:25px auto;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+section{padding:75px 0;text-align:center;scroll-margin-top:75px}
+h2{font-size:clamp(2rem,7vw,3.5rem);font-weight:normal;margin:14px 0 24px}
+.glass{background:#ffffff0c;border:1px solid #ffffff20;backdrop-filter:blur(8px);border-radius:24px;padding:clamp(24px,6vw,45px);box-shadow:0 20px 70px #0003}
+.letter{background:var(--cream);color:var(--ink);text-align:left;line-height:1.9;font-size:17px;border-radius:22px;padding:clamp(24px,6vw,45px);box-shadow:0 20px 70px #0003}
+.letter p{margin:0 0 15px}
+.signature{color:#c33e7a;font-style:italic;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.tile,.promise-card{background:#ffffff0c;border:1px solid #ffffff20;border-radius:18px;padding:22px 12px;min-height:130px;display:grid;align-content:center;gap:10px}
+.tile b{font-size:28px;color:#ff9cbe}
+.tile span{font:13px/1.5 Arial,sans-serif;color:var(--muted)}
+.promise-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px;text-align:left}
+.promise-card{min-height:unset;text-align:left;padding:20px;cursor:pointer;color:var(--cream);font:14px/1.6 Arial,sans-serif;transition:.2s}
+.promise-card strong{display:block;color:#ff9cbe;font:20px Georgia,serif;margin-bottom:7px}
+.promise-card:hover{transform:translateY(-3px);border-color:#ff83b4}
+.promise{font-size:clamp(20px,4vw,28px);line-height:1.7;max-width:700px;margin:25px auto;color:var(--cream)}
+.hidden-note{display:none;margin-top:18px;padding:20px;border-radius:18px;background:#ffffff12;line-height:1.8}
+.hidden-note.show{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.envelope-wrap{display:grid;place-items:center;margin:25px auto}
+.envelope{width:min(290px,80vw);height:185px;position:relative;border:0;border-radius:12px;background:linear-gradient(145deg,#ffb0cb,#ed5797);box-shadow:0 15px 45px #0004;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(35deg,transparent 49%,#f77eaa 50%),linear-gradient(-35deg,transparent 49%,#f77eaa 50%);opacity:.8}
+.envelope:after{content:"♡";position:absolute;inset:0;display:grid;place-items:center;color:white;font-size:58px;text-shadow:0 3px 12px #9e285b}
+.envelope.open:after{content:"💌";font-size:54px}
+#letterReveal{display:none;max-width:620px;margin:20px auto 0;background:#fff4ef;color:#321b2b;padding:25px;border-radius:20px;line-height:1.8}
+#letterReveal.show{display:block;animation:fade .5s ease}
+.quiz{max-width:560px;margin:25px auto;text-align:left}
+.quiz label{display:block;padding:13px 15px;border:1px solid #ffffff30;border-radius:13px;margin:10px 0;cursor:pointer;font:14px Arial,sans-serif}
+.quiz input{accent-color:#f04f9c;margin-right:9px}
+#quizResult{min-height:28px;text-align:center;color:#ffb7d1;margin-top:15px}
+footer{text-align:center;padding:35px 15px 55px;color:#c9aebb;font:12px Arial,sans-serif}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.float-heart{position:absolute;bottom:-30px;animation:rise 3.8s ease-in forwards;font-size:20px}
+@keyframes rise{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+.spark{position:fixed;pointer-events:none;z-index:30;font-size:18px;animation:pop 900ms ease-out forwards}
+@keyframes pop{to{transform:translate(var(--x),var(--y)) scale(.2) rotate(90deg);opacity:0}}
+.small{font:12px/1.6 Arial,sans-serif;color:var(--muted)}
+@media(max-width:600px){nav a{padding:6px 5px;font-size:11px}.grid{grid-template-columns:1fr}.promise-grid{grid-template-columns:1fr}section{padding:55px 0}.letter{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div><div id="hearts"></div>
+<nav><span>♡ FOR DIKSHA</span><div><a href="#letter">Letter</a><a href="#little-things">Why you</a><a href="#surprise">Surprise</a></div><button class="secondary" id="themeBtn" aria-label="Toggle theme">☼</button></nav>
+<main>
+<header class="hero" id="top">
+ <div>
+  <div class="eyebrow">A little world made just for you</div><span class="heart">♡</span>
+  <h1>Happy Birthday,<br><span>Diksha</span></h1>
+  <p>Today, the world gets to celebrate someone who makes my world brighter. This little page is just for you. 💗</p>
+  <button onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">Start your little surprise ↓</button>
+  <p class="small">P.S. Keep tapping things. There are tiny surprises hidden around. ✨</p>
+ </div>
+</header>
+
+<section id="letter">
+ <div class="kicker">A letter from my heart</div><h2>For my favourite person 💌</h2>
+ <div class="letter">
+  <p>My dearest Diksha,</p>
+  <p>Happy Birthday, Dikshu! ❤️ You make my world a little brighter just by being in it. Your caring heart, your loyalty, the way you support me, and especially your voice — they all mean more to me than I can explain.</p>
+  <p>I hope this new year of your life brings you endless happiness, beautiful memories, and every good thing your heart wishes for. Keep smiling, keep shining, and never forget how special you are.</p>
+  <p>No matter the distance or the busy days, I’ll always be cheering for you. I look forward to all the memories still waiting for us and to the future we dream about together.</p>
+  <p class="signature">With all my love, always. 💞</p>
+ </div>
+</section>
+
+<section id="little-things">
+ <div class="kicker">The little things I adore</div><h2>What makes you, you</h2>
+ <div class="grid">
+  <div class="tile"><b>♡</b><span>Your caring and loving heart</span></div>
+  <div class="tile"><b>✧</b><span>Your loyalty and support</span></div>
+  <div class="tile"><b>♫</b><span>Your voice — my favourite sound</span></div>
+ </div>
+ <h2 style="margin-top:55px">A few promises, just for you</h2>
+ <p class="small">Tap each one to reveal it.</p>
+ <div class="promise-grid">
+  <button class="promise-card" onclick="reveal(this,'I will keep cheering for your dreams, even on the days you doubt yourself.')"><strong>♡ I promise…</strong>Tap to open</button>
+  <button class="promise-card" onclick="reveal(this,'I will always make time to listen, understand, and celebrate the little things with you.')"><strong>✧ I promise…</strong>Tap to open</button>
+  <button class="promise-card" onclick="reveal(this,'I will never stop reminding you how much your presence means to me.')"><strong>☁ A little reminder…</strong>Tap to open</button>
+  <button class="promise-card" onclick="reveal(this,'Whatever new chapters life brings, I hope we keep making beautiful memories together.')"><strong>∞ One wish…</strong>Tap to open</button>
+ </div>
+</section>
+
+<section id="surprise">
+ <div class="kicker">A tiny birthday surprise</div><h2>One more thing for you 🎀</h2>
+ <div class="glass">
+  <p class="promise">Some messages are too special to rush.</p>
+  <div class="envelope-wrap"><button class="envelope" id="envelope" aria-label="Open the birthday envelope"></button></div>
+  <p class="small">Tap the envelope to open your secret note.</p>
+  <div id="letterReveal">Diksha, if I could gift you one thing beyond everything else, it would be the ability to see yourself through my eyes — so you could understand just how wonderful and precious you are. Happy Birthday, my girl. ❤️</div>
+ </div>
+</section>
+
+<section id="game">
+ <div class="kicker">Just for fun</div><h2>A tiny question 💗</h2>
+ <div class="glass quiz">
+  <p>What's the one thing I could listen to for hours?</p>
+  <label><input type="radio" name="answer" value="a"> My favourite song</label>
+  <label><input type="radio" name="answer" value="b"> Your voice 🎶</label>
+  <label><input type="radio" name="answer" value="c"> The sound of rain</label>
+  <button onclick="checkAnswer()">Lock in your answer</button>
+  <div id="quizResult" aria-live="polite"></div>
+ </div>
+</section>
+
+<section>
+ <div class="kicker">Make a wish</div><h2>Keep shining, Dikshu</h2>
+ <p class="promise">May your days be soft, your dreams come true, and your smile always have a reason to stay. You deserve all the happiness in the world. 🧿</p>
+ <button onclick="celebrate()">Send you a sky full of hearts 💕</button>
+ <p class="small" style="margin-top:18px">Made especially for Diksha · with love, always ♡</p>
+</section>
+
+<section id="forever">
+ <div class="kicker">One last little surprise</div>
+ <h2>Just one question, Dikshu… 💗</h2>
+ <div class="glass" style="max-width:680px;margin:0 auto">
+  <div style="font-size:clamp(42px,12vw,76px);margin:4px 0 18px">💍</div>
+  <p class="promise" style="margin:0 auto 24px">Will you stay with me and keep making beautiful memories together? ❤️</p>
+  <button id="foreverBtn" onclick="document.getElementById('foreverAnswer').classList.toggle('show');this.textContent=this.textContent.includes('Open')?'Close my little message ♡':'Open my little message ♡'">Open my little message ♡</button>
+  <div id="foreverAnswer" class="hidden-note">
+   Whatever the future brings, I hope we keep supporting each other, laughing together, and choosing kindness every day. You are so special to me, Diksha. Happy Birthday, my favourite person! 🥹💗
+  </div>
+ </div>
+</section>
+
+</main>
+<footer><a href="#top" style="color:inherit">Back to the top ↑</a><p>One page. A thousand feelings. Happy Birthday! 🎂</p></footer>
+<script>
+const hearts=document.getElementById('hearts');
+function celebrate(){
+ for(let i=0;i<34;i++){setTimeout(()=>{const h=document.createElement('span');h.className='float-heart';h.textContent=['💗','💕','💖','♡','✨'][Math.floor(Math.random()*5)];h.style.left=Math.random()*100+'%';h.style.animationDuration=(2.5+Math.random()*2)+'s';hearts.appendChild(h);setTimeout(()=>h.remove(),5000)},i*55)}
+}
+function reveal(el,msg){el.innerHTML='<strong>♡ A promise for you</strong>'+msg;el.style.background='linear-gradient(120deg,#8c315f55,#ef4d9b33)'}
+document.getElementById('envelope').addEventListener('click',function(){this.classList.toggle('open');document.getElementById('letterReveal').classList.toggle('show');celebrate()});
+function checkAnswer(){const selected=document.querySelector('input[name="answer"]:checked');const out=document.getElementById('quizResult');if(!selected){out.textContent='Choose one first, birthday girl!';return}out.textContent=selected.value==='b'?'Correct! Your voice is my favourite sound. 🎶💗':'Cute guess… but it will always be your voice. 💗';}
+document.getElementById('themeBtn').addEventListener('click',()=>document.body.classList.toggle('light'));
+document.addEventListener('click',e=>{if(e.target.closest('button')){for(let i=0;i<5;i++){const s=document.createElement('span');s.className='spark';s.textContent='✦';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';s.style.setProperty('--x',(Math.random()*100-50)+'px');s.style.setProperty('--y',(Math.random()*-100-20)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),950)}}});
+</script>
+</body></html>
